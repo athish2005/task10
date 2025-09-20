@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Employeedetails</title>
+    </head>
+    <style>
+        input{
+            font-size: 25px;
+        }
+        
+        .fields{
+             text-align: center;
+              font-size: 25px;
+        }
+        h5{
+            text-align: center;
+            color: rgb(127, 20, 20);
+            font-size: 35px;
+        }
+        button{
+            color:darkred;
+            background-color: aqua;         
+        }
+    </style>
+    <body>
+
+   <div class ="fields">
+
+       <h5>ENTER YOUR DETAILS</h5>
+
+  <form>
+        <label>EMPLOYEE NAME:</label>
+        <input type="text" id="employeeName" placeholder="EmployeeName">
+     </br>
+     </br>
+        <label>EMPLOYEE EMAIL:</label>
+        <input type="text" id="employeeEmail" placeholder="EmployeeEmail">
+     </br>
+     </br>   
+        <label>EMPLOYEE LOCATION:</label>
+        <input type="text" id="employeeLocation" placeholder="EmployeeLocation">
+     </br>   
+     </br>
+  </form>
+
+              <button type="button" onclick="addemployee()">Submit</button>
+
+    </div>
+
+   <script>
+
+        function getdata(){
+
+       return {   
+            employeeName: document.getElementById('employeeName').value,
+            employeeEmail: document.getElementById('employeeEmail').value,
+            employeeLocation: document.getElementById('employeeLocation').value
+      };
+    }
+        
+    function addemployee(){
+        const data = getdata();
+        fetch("http://localhost:8086/add",
+         {
+              method: "POST",
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(data)
+        })
+
+        .then(res => res.json())
+        .then(response => {
+        alert('Employee added successfully');
+        console.log(response);
+      })
+        
+        .catch((error) => console.error(error));
+    }
+</script>
+    </body>
+</html>
